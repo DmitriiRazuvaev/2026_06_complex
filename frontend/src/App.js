@@ -9,7 +9,7 @@ import { Helmet } from "react-helmet-async";
 import ScrollToTop from "./components/ScrollToTop";
 import CookieConsent from "./components/CookieConsent";
 import LazyLoad from "./components/LazyLoad";
-import RepairRequestScrollBridge from "./components/RepairRequestScrollBridge";
+import { RepairRequestModalProvider } from "./components/RepairRequestModal";
 import {
   getOrganizationSchema,
   getWebSiteSchema,
@@ -122,33 +122,34 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <ScrollToTop />
-        <RepairRequestScrollBridge />
-        <Suspense fallback={<RouteLoader />}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/user-agreement" element={<UserAgreement />} />
-            <Route path="/printer-selection" element={<PrinterSelection />} />
-            <Route path="/printer-error-guide" element={<PrinterErrorGuide />} />
-            <Route path="/print-defects-guide" element={<PrintDefectsGuide />} />
-            <Route path="/terms-of-service" element={<TermsOfService />} />
-            <Route path="/remont-printerov-hp" element={<HpRepair />} />
-            <Route path="/remont-printerov-canon" element={<CanonRepair />} />
-            <Route path="/remont-printerov-kyocera" element={<KyoceraRepair />} />
-            <Route path="/remont-printerov-ricoh" element={<RicohRepair />} />
-            <Route path="/remont-printerov-konica-minolta" element={<KonicaMinoltaRepair />} />
-            <Route path="/remont-printerov-xerox" element={<XeroxRepair />} />
-            <Route path="/ceny" element={<Pricing />} />
-            <Route path="/rayony-moskvy" element={<Districts />} />
-            <Route path="/about-us" element={<AboutUs />} />
-            <Route path="/abonentskoe-obsluzhivanie" element={<SubscriptionService />} />
-            <Route path="/razovyy-remont" element={<OneTimeRepair />} />
-            <Route path="/faq" element={<FAQ />} />
-            <Route path="/contacts" element={<Contacts />} />
-            <Route path="/reviews" element={<Reviews />} />
-            {/* 404 - должен быть последним */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
+        <RepairRequestModalProvider>
+          <Suspense fallback={<RouteLoader />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/user-agreement" element={<UserAgreement />} />
+              <Route path="/printer-selection" element={<PrinterSelection />} />
+              <Route path="/printer-error-guide" element={<PrinterErrorGuide />} />
+              <Route path="/print-defects-guide" element={<PrintDefectsGuide />} />
+              <Route path="/terms-of-service" element={<TermsOfService />} />
+              <Route path="/remont-printerov-hp" element={<HpRepair />} />
+              <Route path="/remont-printerov-canon" element={<CanonRepair />} />
+              <Route path="/remont-printerov-kyocera" element={<KyoceraRepair />} />
+              <Route path="/remont-printerov-ricoh" element={<RicohRepair />} />
+              <Route path="/remont-printerov-konica-minolta" element={<KonicaMinoltaRepair />} />
+              <Route path="/remont-printerov-xerox" element={<XeroxRepair />} />
+              <Route path="/ceny" element={<Pricing />} />
+              <Route path="/rayony-moskvy" element={<Districts />} />
+              <Route path="/about-us" element={<AboutUs />} />
+              <Route path="/abonentskoe-obsluzhivanie" element={<SubscriptionService />} />
+              <Route path="/razovyy-remont" element={<OneTimeRepair />} />
+              <Route path="/faq" element={<FAQ />} />
+              <Route path="/contacts" element={<Contacts />} />
+              <Route path="/reviews" element={<Reviews />} />
+              {/* 404 - должен быть последним */}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </RepairRequestModalProvider>
       </BrowserRouter>
       <Toaster />
       <CookieConsent />

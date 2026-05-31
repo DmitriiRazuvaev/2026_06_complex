@@ -1,8 +1,9 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { useRepairRequestModal } from "../components/RepairRequestModal";
 import {
   Phone,
   Shield,
@@ -20,10 +21,7 @@ import {
 } from "lucide-react";
 
 export default function SubscriptionService() {
-  const navigate = useNavigate();
-  const scrollToRepairForm = () => {
-    navigate("/", { state: { scrollTo: "repair-request" } });
-  };
+  const { open: scrollToRepairForm } = useRepairRequestModal();
 
   const jsonLd = {
     "@context": "https://schema.org",

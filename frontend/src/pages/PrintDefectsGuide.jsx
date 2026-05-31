@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { Badge } from '../components/ui/badge';
@@ -7,9 +6,10 @@ import { Card, CardContent } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Helmet } from 'react-helmet-async';
 import { printDefects, problemTypes, manifestationTypes } from '../data/printDefects';
+import { useRepairRequestModal } from '../components/RepairRequestModal';
 
 const PrintDefectsGuide = () => {
-  const navigate = useNavigate();
+  const { open: scrollToRepairForm } = useRepairRequestModal();
   const [selectedProblemType, setSelectedProblemType] = useState("Все проблемы");
   const [selectedManifestation, setSelectedManifestation] = useState("Все проявления");
 
@@ -19,10 +19,6 @@ const PrintDefectsGuide = () => {
     const manifestationMatch = selectedManifestation === "Все проявления" || defect.manifestation === selectedManifestation;
     return problemMatch && manifestationMatch;
   });
-
-  const scrollToRepairForm = () => {
-    navigate('/', { state: { scrollTo: 'repair-request' } });
-  };
 
   const faqJsonLd = {
     "@context": "https://schema.org",

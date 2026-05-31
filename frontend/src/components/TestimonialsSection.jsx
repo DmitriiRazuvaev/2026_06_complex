@@ -3,8 +3,7 @@ import { Badge } from './ui/badge';
 import { Card, CardContent } from './ui/card';
 import { Dialog, DialogContent, DialogTitle, DialogClose } from './ui/dialog';
 import { X, MessageCircle, Star, Building2, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import { smartScrollTo } from '../utils/smartScrollTo';
+import { useRepairRequestModal } from './RepairRequestModal';
 
 const testimonials = [
   {
@@ -60,8 +59,7 @@ const testimonials = [
 const TestimonialsSection = () => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const navigate = useNavigate();
-  const location = useLocation();
+  const { open: openRepairModal } = useRepairRequestModal();
 
   const openModal = (testimonial, index) => {
     setSelectedImage(testimonial);
@@ -82,11 +80,7 @@ const TestimonialsSection = () => {
 
   const handleScrollToForm = (e) => {
     e.preventDefault();
-    if (location.pathname !== '/') {
-      navigate('/', { state: { scrollTo: 'repair-request' } });
-      return;
-    }
-    smartScrollTo('repair-request');
+    openRepairModal();
   };
 
   const renderStars = (rating) => {

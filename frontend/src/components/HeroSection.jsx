@@ -2,8 +2,10 @@ import React from 'react';
 import { ArrowRight, Star, Users, Award } from 'lucide-react';
 import { Button } from './ui/button';
 import { smartScrollTo } from '../utils/smartScrollTo';
+import { useRepairRequestModal } from './RepairRequestModal';
 
 const HeroSection = () => {
+  const { open: openRepairModal } = useRepairRequestModal();
   const scrollToSection = (sectionId) => {
     smartScrollTo(sectionId);
   };
@@ -62,7 +64,8 @@ const HeroSection = () => {
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4">
               <Button 
-                onClick={() => scrollToSection('repair-request')}
+                onClick={openRepairModal}
+                data-testid="hero-cta-repair-request"
                 className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 hover:shadow-lg group"
               >
                 Заказать ремонт сейчас

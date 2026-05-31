@@ -1,15 +1,14 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
-import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Breadcrumbs from "../components/Breadcrumbs";
 import { getPricingOffersSchema } from "../utils/schemas";
+import { useRepairRequestModal } from "../components/RepairRequestModal";
 
 export default function Pricing() {
-  const navigate = useNavigate();
-  const goRepairForm = () => navigate('/', { state: { scrollTo: 'repair-request' } });
-  
+  const { open: goRepairForm } = useRepairRequestModal();
+
   const pricingSchema = getPricingOffersSchema();
 
   return (

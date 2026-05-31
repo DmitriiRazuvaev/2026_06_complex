@@ -1,6 +1,5 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { companyInfo } from '../data/mock';
@@ -9,13 +8,10 @@ import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { useRepairRequestModal } from '../components/RepairRequestModal';
 
 const Contacts = () => {
-  const navigate = useNavigate();
-
-  const scrollToRepairForm = () => {
-    navigate('/', { state: { scrollTo: 'repair-request' } });
-  };
+  const { open: scrollToRepairForm } = useRepairRequestModal();
 
   const callPhone = () => {
     window.location.href = `tel:${companyInfo.phone}`;

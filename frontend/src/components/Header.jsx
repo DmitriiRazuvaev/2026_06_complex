@@ -9,12 +9,14 @@ import {
   DropdownMenuTrigger,
 } from './ui/dropdown-menu';
 import { smartScrollTo } from '../utils/smartScrollTo';
+import { useRepairRequestModal } from './RepairRequestModal';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const { open: openRepairModal } = useRepairRequestModal();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -208,7 +210,8 @@ const Header = () => {
                 <span>+79911857289</span>
               </div>
               <Button 
-                onClick={() => scrollToSection('repair-request')}
+                onClick={() => { openRepairModal(); setIsMenuOpen(false); }}
+                data-testid="header-cta-repair-request"
                 className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-6 py-2 rounded-full transition-all duration-300 transform hover:scale-105"
               >
                 Заявка на ремонт
@@ -263,7 +266,7 @@ const Header = () => {
                   <Phone size={16} className="text-pink-500" />
                   <span>+79911857289</span>
                 </div>
-                <Button onClick={() => scrollToSection('repair-request')} className="w-full bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white py-2 rounded-full transition-all duration-300">Заявка на ремонт</Button>
+                <Button onClick={() => { openRepairModal(); setIsMenuOpen(false); }} data-testid="header-mobile-cta-repair-request" className="w-full bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white py-2 rounded-full transition-all duration-300">Заявка на ремонт</Button>
               </div>
             </nav>
           </div>

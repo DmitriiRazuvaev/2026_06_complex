@@ -4,11 +4,13 @@ import { companyInfo } from '../data/mock';
 import CompanyDetailsModal from './CompanyDetailsModal';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { smartScrollTo } from '../utils/smartScrollTo';
+import { useRepairRequestModal } from './RepairRequestModal';
 
 const Footer = () => {
   const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const { open: openRepairModal } = useRepairRequestModal();
 
   const scrollToSection = (sectionId) => {
     if (location.pathname !== '/') {
@@ -84,7 +86,7 @@ const Footer = () => {
                 <button onClick={() => go('/print-defects-guide')} className="block text-gray-300 hover:text-pink-400 transition-colors duration-200 text-left pl-3">Справочник дефектов</button>
               </div>
               
-              <button onClick={() => scrollToSection('repair-request')} className="block text-gray-300 hover:text-pink-400 transition-colors duration-200 text-left">Заявка на ремонт</button>
+              <button onClick={openRepairModal} data-testid="footer-cta-repair-request" className="block text-gray-300 hover:text-pink-400 transition-colors duration-200 text-left">Заявка на ремонт</button>
               <button onClick={() => go('/contacts')} className="block text-gray-300 hover:text-pink-400 transition-colors duration-200 text-left">Контакты</button>
               <button onClick={() => setIsDetailsModalOpen(true)} className="block text-gray-300 hover:text-pink-400 transition-colors duration-200 text-left font-medium">Реквизиты</button>
             </nav>

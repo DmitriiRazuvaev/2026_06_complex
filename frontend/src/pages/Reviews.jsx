@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { Badge } from '../components/ui/badge';
@@ -9,6 +8,7 @@ import { Dialog, DialogContent, DialogTitle, DialogClose } from '../components/u
 import { X, MessageCircle, Star, Building2, ChevronLeft, ChevronRight, Quote, CheckCircle } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { useRepairRequestModal } from '../components/RepairRequestModal';
 
 const testimonials = [
   {
@@ -82,7 +82,7 @@ const testimonials = [
 const Reviews = () => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const navigate = useNavigate();
+  const { open: openRepairModal } = useRepairRequestModal();
 
   const openModal = (testimonial, index) => {
     setSelectedImage(testimonial);
@@ -259,7 +259,7 @@ const Reviews = () => {
                 Бесплатная диагностика при ремонте!
               </p>
               <Button 
-                onClick={() => navigate('/', { state: { scrollTo: 'repair-request' } })}
+                onClick={openRepairModal}
                 className="bg-white text-green-600 hover:bg-gray-100 px-8 py-4 rounded-full font-bold text-lg shadow-lg"
               >
                 Оставить заявку

@@ -4,12 +4,10 @@ import { Check, Clock, Shield, Wrench, Star, ArrowRight } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
-import { smartScrollTo } from '../utils/smartScrollTo';
+import { useRepairRequestModal } from './RepairRequestModal';
 
 const ServicesSection = () => {
-  const scrollToSection = (sectionId) => {
-    smartScrollTo(sectionId);
-  };
+  const { open: openRepairModal } = useRepairRequestModal();
 
   const services = [
     {
@@ -131,7 +129,8 @@ const ServicesSection = () => {
                   </ul>
                   
                   <Button 
-                    onClick={() => scrollToSection('repair-request')}
+                    onClick={openRepairModal}
+                    data-testid={`services-cta-${service.id}`}
                     className={`w-full py-3 text-lg font-semibold rounded-xl transition-all duration-300 transform hover:scale-105 ${
                       service.popular 
                         ? 'bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white' 
