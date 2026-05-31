@@ -9,6 +9,7 @@ import { Helmet } from "react-helmet-async";
 import ScrollToTop from "./components/ScrollToTop";
 import CookieConsent from "./components/CookieConsent";
 import LazyLoad from "./components/LazyLoad";
+import RepairRequestScrollBridge from "./components/RepairRequestScrollBridge";
 import {
   getOrganizationSchema,
   getWebSiteSchema,
@@ -121,6 +122,7 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <ScrollToTop />
+        <RepairRequestScrollBridge />
         <Suspense fallback={<RouteLoader />}>
           <Routes>
             <Route path="/" element={<Home />} />

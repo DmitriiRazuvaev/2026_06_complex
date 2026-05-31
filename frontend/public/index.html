@@ -525,21 +525,27 @@
         <script>
             document.addEventListener('DOMContentLoaded', function() {
                 const helpButton = document.getElementById('help-button');
-                if (helpButton) {
-                    helpButton.addEventListener('click', function(e) {
-                        e.preventDefault();
+                if (!helpButton) return;
+                helpButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // Пробуем достучаться до React-обработчика (умный скролл с поддержкой
+                    // lazy-секций). Если React ещё не загрузился — фоллбек на нативный
+                    // переход с hash.
+                    var handled = false;
+                    try {
+                        var ev = new CustomEvent('app:scroll-to-repair-request');
+                        window.dispatchEvent(ev);
+                        handled = !!window.__appScrollToRepairRequestReady;
+                    } catch (err) { /* noop */ }
+                    if (!handled) {
                         if (window.location.pathname !== '/') {
                             window.location.href = '/#repair-request';
-                            return;
+                        } else {
+                            var el = document.getElementById('repair-request');
+                            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                         }
-                        setTimeout(() => {
-                            const repairSection = document.getElementById('repair-request');
-                            if (repairSection) {
-                                repairSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                            }
-                        }, 100);
-                    });
-                }
+                    }
+                });
             });
         </script>
         <!-- ============================================= -->
