@@ -1,12 +1,15 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
+import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { Phone } from "lucide-react";
 
 export default function AboutUs() {
+  const navigate = useNavigate();
+
   const scrollToRepairForm = () => {
-    window.location.href = '/#repair-request';
+    navigate('/', { state: { scrollTo: 'repair-request' } });
   };
 
   const jsonLd = {
