@@ -3,6 +3,14 @@ import { Badge } from './ui/badge';
 import { Card, CardContent } from './ui/card';
 import { printerImages, supportedBrands, equipmentTypes } from '../data/mock';
 import { useNavigate } from 'react-router-dom';
+import {
+  Power,
+  Droplets,
+  FileWarning,
+  Flame,
+  ScanLine,
+  Zap,
+} from 'lucide-react';
 
 const EquipmentSection = () => {
   const navigate = useNavigate();
@@ -20,6 +28,26 @@ const EquipmentSection = () => {
     if (route) {
       navigate(route);
     }
+  };
+
+  // Частые поломки — аккуратная сетка с иконками, без буллетов и эмодзи
+  const commonBreakdowns = [
+    { icon: Power, title: 'Не включается / не видит картридж' },
+    { icon: Droplets, title: 'Полосы, пятна, бледная печать' },
+    { icon: FileWarning, title: 'Замятие бумаги, проблемы с подачей' },
+    { icon: Flame, title: 'Ошибки термоузла / печки' },
+    { icon: ScanLine, title: 'Не работает дуплекс, сканер' },
+    { icon: Zap, title: 'Проблемы с проявкой, лазером' },
+  ];
+
+  // Соответствие название бренда → файл логотипа в /brand-logos/
+  const brandLogos = {
+    'Hewlett Packard (HP)': '/brand-logos/hp.svg',
+    'Canon': '/brand-logos/canon.svg',
+    'Kyocera': '/brand-logos/kyocera.svg',
+    'Konica Minolta': '/brand-logos/konica-minolta.svg',
+    'Xerox': '/brand-logos/xerox.svg',
+    'Ricoh': '/brand-logos/ricoh.svg',
   };
 
   return (
@@ -40,35 +68,30 @@ const EquipmentSection = () => {
           </p>
           
           {/* Срочный ремонт - частые поломки */}
-          <div className="bg-gradient-to-r from-pink-50 to-purple-50 rounded-2xl p-6 mb-8 max-w-4xl mx-auto">
-            <h3 className="text-xl font-bold text-gray-900 mb-4 text-center">
-              🔧 Срочный ремонт самых частых поломок
-            </h3>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-gray-700">
-              <div className="flex items-start gap-2">
-                <span className="text-pink-500">•</span>
-                <span>Не включается / не видит картридж</span>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="text-pink-500">•</span>
-                <span>Полосы, пятна, бледная печать</span>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="text-pink-500">•</span>
-                <span>Замятие бумаги, проблемы с подачей</span>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="text-pink-500">•</span>
-                <span>Ошибки термоузла / печки</span>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="text-pink-500">•</span>
-                <span>Не работает дуплекс, сканер</span>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="text-pink-500">•</span>
-                <span>Проблемы с проявкой, лазером</span>
-              </div>
+          <div className="mb-10 max-w-5xl mx-auto">
+            <div className="text-center mb-6">
+              <h3 className="text-2xl lg:text-3xl font-bold text-gray-900">
+                Срочный ремонт самых частых поломок
+              </h3>
+              <p className="text-sm text-gray-500 mt-2">Решаем эти проблемы в день обращения</p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {commonBreakdowns.map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={idx}
+                    className="group flex items-center gap-4 bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-pink-200 transition-all duration-300"
+                  >
+                    <div className="shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300">
+                      <Icon className="w-6 h-6 text-white" strokeWidth={2.25} />
+                    </div>
+                    <p className="text-left text-base font-semibold text-gray-800 leading-snug">
+                      {item.title}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </div>
           
@@ -121,11 +144,26 @@ const EquipmentSection = () => {
           <h3 className="text-2xl font-bold text-gray-900 text-center mb-8">Поддерживаемые бренды</h3>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {supportedBrands.map((brand, index) => (
-              <div key={index} className="bg-gradient-to-br from-gray-50 to-white rounded-xl p-6 text-center shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                <div className="w-12 h-12 bg-gradient-to-br from-pink-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <span className="text-white font-bold text-lg">{brand.charAt(0)}</span>
+              <div
+                key={index}
+                className="group bg-white rounded-xl p-5 flex flex-col items-center justify-center shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-gray-100"
+              >
+                <div className="w-full h-16 flex items-center justify-center mb-3">
+                  {brandLogos[brand] ? (
+                    <img
+                      src={brandLogos[brand]}
+                      alt={`Логотип ${brand}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="max-h-14 max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
+                    />
+                  ) : (
+                    <div className="w-12 h-12 bg-gradient-to-br from-pink-500 to-purple-600 rounded-full flex items-center justify-center">
+                      <span className="text-white font-bold text-lg">{brand.charAt(0)}</span>
+                    </div>
+                  )}
                 </div>
-                <p className="font-semibold text-gray-900 text-sm">{brand}</p>
+                <p className="font-semibold text-gray-900 text-sm text-center">{brand}</p>
               </div>
             ))}
           </div>
