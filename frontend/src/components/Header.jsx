@@ -8,6 +8,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from './ui/dropdown-menu';
+import { smartScrollTo } from '../utils/smartScrollTo';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -41,22 +42,17 @@ const Header = () => {
       setIsMenuOpen(false);
       return;
     }
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsMenuOpen(false);
-    }
+    smartScrollTo(sectionId);
+    setIsMenuOpen(false);
   };
   
   useEffect(() => {
     if (location.state?.scrollTo && location.pathname === '/') {
-      const element = document.getElementById(location.state.scrollTo);
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
-      }
+      const target = location.state.scrollTo;
+      // Чистим state ДО скролла, чтобы при повторном входе не сработал снова
       window.history.replaceState({}, document.title);
+      // Даём React смонтировать главную и Suspense-фоллбеки
+      setTimeout(() => smartScrollTo(target), 120);
     }
   }, [location]);
 

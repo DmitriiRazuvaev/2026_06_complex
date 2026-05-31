@@ -4,13 +4,11 @@ import { Check, Clock, Shield, Wrench, Star, ArrowRight } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
+import { smartScrollTo } from '../utils/smartScrollTo';
 
 const ServicesSection = () => {
   const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    smartScrollTo(sectionId);
   };
 
   const services = [

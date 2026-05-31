@@ -3,6 +3,8 @@ import { Badge } from './ui/badge';
 import { Card, CardContent } from './ui/card';
 import { Dialog, DialogContent, DialogTitle, DialogClose } from './ui/dialog';
 import { X, MessageCircle, Star, Building2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { smartScrollTo } from '../utils/smartScrollTo';
 
 const testimonials = [
   {
@@ -58,6 +60,8 @@ const testimonials = [
 const TestimonialsSection = () => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const openModal = (testimonial, index) => {
     setSelectedImage(testimonial);
@@ -74,6 +78,15 @@ const TestimonialsSection = () => {
       : (currentIndex - 1 + testimonials.length) % testimonials.length;
     setCurrentIndex(newIndex);
     setSelectedImage(testimonials[newIndex]);
+  };
+
+  const handleScrollToForm = (e) => {
+    e.preventDefault();
+    if (location.pathname !== '/') {
+      navigate('/', { state: { scrollTo: 'repair-request' } });
+      return;
+    }
+    smartScrollTo('repair-request');
   };
 
   const renderStars = (rating) => {
@@ -189,7 +202,8 @@ const TestimonialsSection = () => {
               Бесплатная диагностика при ремонте!
             </p>
             <a 
-              href="#request" 
+              href="#repair-request"
+              onClick={handleScrollToForm}
               className="inline-flex items-center gap-2 bg-white text-green-600 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors shadow-lg"
             >
               Оставить заявку

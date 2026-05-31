@@ -1,13 +1,11 @@
 import React from 'react';
 import { ArrowRight, Star, Users, Award } from 'lucide-react';
 import { Button } from './ui/button';
+import { smartScrollTo } from '../utils/smartScrollTo';
 
 const HeroSection = () => {
   const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    smartScrollTo(sectionId);
   };
 
   return (

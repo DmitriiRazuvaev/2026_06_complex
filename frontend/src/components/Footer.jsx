@@ -3,6 +3,7 @@ import { Phone, Mail, MapPin, Clock, Send } from 'lucide-react';
 import { companyInfo } from '../data/mock';
 import CompanyDetailsModal from './CompanyDetailsModal';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { smartScrollTo } from '../utils/smartScrollTo';
 
 const Footer = () => {
   const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
@@ -14,10 +15,7 @@ const Footer = () => {
       navigate('/', { state: { scrollTo: sectionId } });
       return;
     }
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    smartScrollTo(sectionId);
   };
 
   const go = (path) => navigate(path);
